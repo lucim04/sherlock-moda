@@ -2,7 +2,7 @@
 
 **Proyecto 9** del Tema 3 «Imágenes como datos visuales» — Algoritmos y Arquitecturas para Procesado de Imágenes (AAPI), Grado en Ciencia de Datos e Inteligencia Artificial, Universidad Politécnica de Madrid, curso 2026–2027.
 
-**Pareja:** Lucía Martínez Miramontes · Ada Moral
+**Pareja:** Lucía Martínez Miramontes · Ada Moral Merino
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lucim04/sherlock-moda/blob/main/sherlock_moda.ipynb)
 
