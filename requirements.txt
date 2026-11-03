@@ -1,6 +1,18 @@
+# Datos y análisis
 numpy
 pandas
 matplotlib
-seaborn
+requests
 scikit-learn
-jupyter
+scikit-image
+pillow
+# Embeddings profundos
+tensorflow            # ResNet50 (Keras)
+torch                 # CLIP
+ftfy
+regex
+clip @ git+https://github.com/openai/CLIP.git
+# Bloque C
+faiss-cpu
+# Entorno
+jupyterlab

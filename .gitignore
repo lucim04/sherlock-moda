@@ -1,4 +1,11 @@
+# Datos y ficheros grandes (van en OneDrive)
 data/
+features/
+*.npz
+*.npy
+*.zip
+*.mp4
+# Entorno
 .ipynb_checkpoints/
 __pycache__/
 .venv/

@@ -1,40 +1,79 @@
-# Sherlock de la moda · Fashion-MNIST
+# Sherlock de la moda · ¿Qué prendas confunde una máquina y por qué?
 
-Proyecto 9 del Tema 3 («Imágenes como datos visuales») de **Algoritmos y Arquitecturas para Procesado de Imágenes** — Grado en Ciencia de Datos e IA, UPM.
+**Proyecto 9** del Tema 3 «Imágenes como datos visuales» — Algoritmos y Arquitecturas para Procesado de Imágenes (AAPI), Grado en Ciencia de Datos e Inteligencia Artificial, Universidad Politécnica de Madrid, curso 2026–2027.
 
-**Pregunta:** ¿qué prendas confunde una máquina y por qué?
-**Reto:** explicar con descriptores por qué la camisa y la camiseta se confunden tanto.
+**Pareja:** Lucía Martínez Miramontes · Ada Moral
+
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lucim04/sherlock-moda/blob/main/sherlock_moda.ipynb)
+
+---
+
+## El reto
+
+> Explicad con descriptores por qué la **camisa** y la **camiseta** se confunden tanto.
+
+Fashion-MNIST tiene 10 clases de prendas, y los clasificadores suelen acertar casi siempre con pantalones, bolsos o calzado pero se equivocan una y otra vez entre *Shirt* (camisa) y *T-shirt/top* (camiseta). Comparamos qué información captura cada tipo de descriptor (píxeles, bordes, forma, textura y embeddings de redes preentrenadas) para entender **qué distingue a esas dos prendas y qué se pierde a 28 × 28 píxeles**.
+
+## La solución
+
+1. **Bloque A · Características:** píxeles, HOG, forma (área, compacidad, ejes…), LBP, ResNet50 y CLIP ViT-B/32, comparados con el mismo SVM lineal y las mismas particiones; visualización con PCA y t-SNE.
+2. **Bloque B · Anotación semántica:** CLIP *zero-shot* con 4 estrategias de prompt, matriz de confusión, 5 fallos comentados y dos hipótesis: describir atributos (cuello, botones) e invertir el fondo de la imagen.
+3. **Bloque C · Índice y reto:** kNN con FAISS frente a búsqueda exhaustiva, k-means sin etiquetas y ARI. *(En desarrollo.)*
 
 ## Dataset
-[Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) (Zalando): 70 000 imágenes 28×28 en gris, 10 clases. Los notebooks lo descargan automáticamente en `data/` (no se versiona).
 
-## Estructura
-```
-notebooks/
-  01_EDA_FashionMNIST.ipynb   # análisis exploratorio
-data/                         # se crea al ejecutar (ignorado por git)
-```
-
-## Cómo ejecutarlo
-```bash
-pip install -r requirements.txt
-jupyter notebook notebooks/01_EDA_FashionMNIST.ipynb
-```
-
-## Resultados del EDA
-| Pregunta | Respuesta |
+| | |
 |---|---|
-| ¿Cuántas imágenes? | 70 000 (60 000 train / 10 000 test), 10 clases balanceadas: 6 000 + 1 000 por clase |
-| ¿Tamaño? | 28 × 28 px, 1 canal (gris), `uint8` 0–255, todas iguales |
-| Imágenes vacías / corruptas | 0 |
-| Duplicados exactos (train, test, train↔test) | 0 |
-| Outliers IQR por clase (brillo, contraste, área) | 2 146 (3,6 %); en las 3 variables a la vez: 10 |
-| Outliers PCA por clase (error de reconstrucción > p99) | 600 — sobre todo prendas con rayas/estampados y algún posible error de etiqueta |
-| Outliers Isolation Forest (1 %) | 600 — extremos de brillo/forma (sandalias, botines, bolsos) |
+| **Fuente original** | [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) (Zalando Research), licencia MIT |
+| **Subconjunto usado** | 10 000 imágenes equilibradas, con semilla fija: 9 000 de train y 1 000 de test (900 y 100 por clase), de 28 × 28 en escala de grises |
+| **Descarga (OneDrive)** | [fashion_mnist_10000.npz](https://upm365-my.sharepoint.com/:u:/g/personal/ada_moral_alumnos_upm_es/IQDgUX-iWh8wTpCgfnKP1GKeAUAqqxj5H9yZqUaZdWrxkLY?download=1) · 4,4 MB |
 
-**Decisión:** no se elimina ninguna imagen; los outliers se usarán en el análisis de errores.
+El cuaderno descarga el subconjunto automáticamente; no hay que hacer nada a mano.
 
-## Próximos pasos
-- Descriptores: píxeles vs HOG vs forma (área, compacidad, ejes) → clasificador y matriz de confusión
-- PCA y t-SNE del espacio; k-means sin etiquetas y ARI
-- CLIP zero-shot con las imágenes ampliadas
+> Xiao, H., Rasul, K. y Vollgraf, R. (2017). *Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms*. arXiv:1708.07747.
+
+## Resultados principales
+
+**Bloque A** · SVM lineal sobre cada descriptor (test, 1 000 imágenes):
+
+| Descriptor | Dimensión | Accuracy | F1 macro | Camiseta → camisa | Camisa → camiseta |
+|---|---:|---:|---:|---:|---:|
+| ResNet50 | 2048 | 0,862 | 0,861 | 13 | 13 |
+| CLIP ViT-B/32 | 512 | 0,860 | 0,858 | 7 | 15 |
+| HOG | 1296 | 0,838 | 0,837 | 16 | 13 |
+| Píxeles | 784 | 0,801 | 0,800 | 14 | 14 |
+| Forma | 9 | 0,612 | 0,602 | 9 | 32 |
+| LBP | 10 | 0,383 | 0,379 | 25 | 17 |
+
+**Bloque B** · CLIP zero-shot: *pendiente de ejecutar.*
+**Bloque C** · FAISS, k-means y ARI: *pendiente.*
+
+## Cómo reproducir los resultados
+
+**En Google Colab (recomendado):**
+1. Pulsa el botón **Abrir en Colab** de arriba.
+2. *Entorno de ejecución → Cambiar tipo de entorno de ejecución → GPU T4*.
+3. *Entorno de ejecución → Ejecutar todas*. La primera celda instala CLIP y la segunda descarga los datos de OneDrive.
+
+**En local:**
+```bash
+git clone https://github.com/lucim04/sherlock-moda.git
+cd sherlock-moda
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+jupyter lab sherlock_moda.ipynb
+```
+
+Las características que más cuesta calcular (ResNet50 y CLIP) se guardan en `features/*.npy` la primera vez y se reutilizan en las ejecuciones siguientes.
+
+## Estructura del repositorio
+
+```
+.
+├── README.md
+├── requirements.txt
+├── sherlock_moda.ipynb     ← cuaderno principal (todo el proyecto)
+├── presentacion/           ← diapositivas en PDF
+├── demo/                   ← vídeo de la demo o enlace
+└── notebooks/              ← borradores previos; se eliminarán antes de la entrega
+```
