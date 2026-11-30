@@ -18,7 +18,7 @@ Fashion-MNIST tiene 10 clases de prendas, y los clasificadores suelen acertar ca
 
 1. **Bloque A · Características:** píxeles, HOG, forma (área, compacidad, ejes…), LBP, ResNet50 y CLIP ViT-B/32, comparados con el mismo SVM lineal y las mismas particiones; visualización con PCA y t-SNE.
 2. **Bloque B · Anotación semántica:** CLIP *zero-shot* con 4 estrategias de prompt, matriz de confusión, 5 fallos comentados y dos hipótesis: describir atributos (cuello, botones) e invertir el fondo de la imagen.
-3. **Bloque C · Índice y reto:** kNN con FAISS frente a búsqueda exhaustiva, k-means sin etiquetas y ARI. *(En desarrollo.)*
+3. **Bloque C · Índice y reto:** kNN con FAISS (votación de k = 5 vecinos), tiempo de consulta frente a búsqueda exhaustiva con índices exactos y aproximados (recall@5), y k-means sin etiquetas con ARI, NMI y silueta.
 
 ## Dataset
 
@@ -34,7 +34,7 @@ El cuaderno descarga el subconjunto automáticamente; no hay que hacer nada a ma
 
 ## Resultados principales
 
-**Bloque A** · SVM lineal sobre cada descriptor (test, 1 000 imágenes):
+**Bloque A** · SVM lineal sobre cada descriptor (test, 1 000 imágenes). *Cifras de una ejecución anterior: hay que actualizarlas tras ejecutar el cuaderno, sobre todo la fila de Forma, cuya máscara ha cambiado.*
 
 | Descriptor | Dimensión | Accuracy | F1 macro | Camiseta → camisa | Camisa → camiseta |
 |---|---:|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ El cuaderno descarga el subconjunto automáticamente; no hay que hacer nada a ma
 | LBP | 10 | 0,383 | 0,379 | 25 | 17 |
 
 **Bloque B** · CLIP zero-shot: *pendiente de ejecutar.*
-**Bloque C** · FAISS, k-means y ARI: *pendiente.*
+**Bloque C** · FAISS, k-means y ARI: *pendiente de ejecutar y completar.*
 
 ## Cómo reproducir los resultados
 

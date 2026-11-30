@@ -5,6 +5,7 @@ matplotlib
 requests
 scikit-learn
 scikit-image
+scipy
 pillow
 # Embeddings profundos
 tensorflow            # ResNet50 (Keras)
