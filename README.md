@@ -34,19 +34,22 @@ El cuaderno descarga el subconjunto automáticamente; no hay que hacer nada a ma
 
 ## Resultados principales
 
-**Bloque A** · SVM lineal sobre cada descriptor (test, 1 000 imágenes). *Cifras de una ejecución anterior: hay que actualizarlas tras ejecutar el cuaderno, sobre todo la fila de Forma, cuya máscara ha cambiado.*
+**Bloque A** · SVM lineal sobre cada descriptor (test, 1 000 imágenes):
 
 | Descriptor | Dimensión | Accuracy | F1 macro | Camiseta → camisa | Camisa → camiseta |
 |---|---:|---:|---:|---:|---:|
-| ResNet50 | 2048 | 0,862 | 0,861 | 13 | 13 |
+| ResNet50 | 2048 | 0,865 | 0,864 | 9 | 13 |
 | CLIP ViT-B/32 | 512 | 0,860 | 0,858 | 7 | 15 |
 | HOG | 1296 | 0,838 | 0,837 | 16 | 13 |
 | Píxeles | 784 | 0,801 | 0,800 | 14 | 14 |
-| Forma | 9 | 0,612 | 0,602 | 9 | 32 |
+| Forma | 9 | 0,639 | 0,631 | 5 | 29 |
 | LBP | 10 | 0,383 | 0,379 | 25 | 17 |
 
-**Bloque B** · CLIP zero-shot: *pendiente de ejecutar.*
-**Bloque C** · FAISS, k-means y ARI: *pendiente de ejecutar y completar.*
+La camisa es la clase peor clasificada con todos los descriptores (F1 entre 0,53 y 0,65 con píxeles, HOG, ResNet50 y CLIP). En el problema binario camisa vs camiseta ningún descriptor supera una accuracy de 0,82 (ResNet50 0,815, HOG 0,800, CLIP 0,790).
+
+**Bloque B** · CLIP zero-shot (10 000 imágenes): la mejor estrategia es la plantilla de dominio (accuracy 0,684, frente a 0,860 del SVM sobre CLIP y 0,10 del azar). Describir atributos (cuello, botones) no mejora la separación camisa-camiseta (0,690 frente a 0,769 con los nombres), e invertir el fondo mejora entre 5 y 9 puntos.
+
+**Bloque C** · kNN con FAISS (k = 5): F1 macro de 0,849 con ResNet50, 0,843 con CLIP y 0,841 con HOG. Los índices aproximados son entre 93 y 231 veces más rápidos que la búsqueda exhaustiva en NumPy, con recall@5 de 0,989 y 0,997. Con k-means sin etiquetas, el ARI es de 0,528 con CLIP y 0,522 con ResNet50; la camisa no forma un clúster propio.
 
 ## Cómo reproducir los resultados
 
