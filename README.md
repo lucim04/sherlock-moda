@@ -75,7 +75,7 @@ Las características que más cuesta calcular (ResNet50 y CLIP) se guardan en `f
 
 ## Presentación y demo
 
-- **Diapositivas:** (https://upm365-my.sharepoint.com/:b:/g/personal/ada_moral_alumnos_upm_es/IQDCWxCrxdY1SJHwDclmv5pWAcQf1v_DlEBUNlFrz1kBpq4?e=lSNQ1d)
+- **Diapositivas:** https://upm365-my.sharepoint.com/:b:/g/personal/ada_moral_alumnos_upm_es/IQDrPLlP04haSYz4rV0vkNKRAQTteTh9dIHxknP5-pADgP8?e=fh2oup
 - **Vídeo de la demo:** *(https://upm365-my.sharepoint.com/:v:/g/personal/ada_moral_alumnos_upm_es/IQCrU1pdj9PyRYEJAyeQ8lhHAexKB_Dqo338L21v8M-arFs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=KABdxB))*
 
 ## Estructura del repositorio
